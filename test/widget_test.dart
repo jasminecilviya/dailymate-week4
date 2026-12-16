@@ -32,7 +32,7 @@ void main() {
   ) async {
     await pumpApp(tester);
 
-    expect(find.textContaining('Alex'), findsOneWidget);
+    expect(find.textContaining('Jasmine'), findsOneWidget);
     expect(find.text('2 of 6 completed'), findsOneWidget);
     expect(find.text("Today's tasks"), findsOneWidget);
     expect(find.text('Submit research proposal'), findsOneWidget);

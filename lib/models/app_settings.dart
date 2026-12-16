@@ -35,7 +35,7 @@ class AppSettings {
     this.dailySummary = true,
     this.summaryTime = const TimeOfDay(hour: 8, minute: 0),
     this.startWeekOn = DateTime.monday,
-    this.userName = 'Alex',
+    this.userName = 'Jasmine',
   });
 
   final ThemePreference theme;
@@ -91,7 +91,7 @@ class AppSettings {
       startWeekOn: json['startWeekOn'] as int? ?? DateTime.monday,
       userName: (json['userName'] as String?)?.trim().isNotEmpty == true
           ? json['userName'] as String
-          : 'Alex',
+          : 'Jasmine',
     );
   }
 

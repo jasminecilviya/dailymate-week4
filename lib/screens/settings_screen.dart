@@ -213,7 +213,10 @@ class SettingsScreen extends StatelessWidget {
           autofocus: true,
           textCapitalization: TextCapitalization.words,
           maxLength: 24,
-          decoration: const InputDecoration(hintText: 'Alex', counterText: ''),
+          decoration: const InputDecoration(
+            hintText: 'Jasmine',
+            counterText: '',
+          ),
           onSubmitted: (value) => Navigator.of(context).pop(value),
         ),
         actions: [
