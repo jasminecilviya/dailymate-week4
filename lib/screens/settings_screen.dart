@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_info.dart';
 import '../models/app_settings.dart';
-import '../services/reminder_service.dart';
 import '../state/app_scope.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -47,7 +46,7 @@ class SettingsScreen extends StatelessWidget {
                 subtitle: 'Get alerts before a task is due',
                 value: settings.taskReminders,
                 onChanged: (value) async {
-                  if (value) await reminderService.requestPermission();
+                  if (value) await state.requestReminderPermission();
                   await state.updateSettings(
                     settings.copyWith(taskReminders: value),
                   );
@@ -58,7 +57,7 @@ class SettingsScreen extends StatelessWidget {
                 subtitle: 'A quick look at the day ahead',
                 value: settings.dailySummary,
                 onChanged: (value) async {
-                  if (value) await reminderService.requestPermission();
+                  if (value) await state.requestReminderPermission();
                   await state.updateSettings(
                     settings.copyWith(dailySummary: value),
                   );

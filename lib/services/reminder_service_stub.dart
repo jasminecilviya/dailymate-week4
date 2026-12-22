@@ -6,7 +6,7 @@ import 'reminder_service_contract.dart';
 /// is not available. Everything still works, it just does not buzz.
 class NoopReminderService implements ReminderService {
   @override
-  Future<void> initialise() async {}
+  Future<void> initialise({void Function(String taskId)? onTaskTapped}) async {}
 
   @override
   Future<void> requestPermission() async {}

@@ -5,7 +5,9 @@ import '../models/task.dart';
 /// rest of the app only ever talks to this interface. The web preview and
 /// tests get a no-op implementation; Android gets real local notifications.
 abstract class ReminderService {
-  Future<void> initialise();
+  /// [onTaskTapped] fires when the user taps a reminder, with the id of the
+  /// task it was about, so the app can open that task instead of the home tab.
+  Future<void> initialise({void Function(String taskId)? onTaskTapped});
 
   /// Asks the phone for permission to post notifications (Android 13+).
   Future<void> requestPermission();

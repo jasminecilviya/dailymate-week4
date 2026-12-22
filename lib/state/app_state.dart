@@ -139,17 +139,25 @@ class AppState extends ChangeNotifier {
     );
   }
 
+  /// Asks the phone for notification permission, then remembers whether it was
+  /// needed so the settings screen can explain itself if it was refused.
+  Future<void> requestReminderPermission() => _reminders.requestPermission();
+
   Future<void> updateSettings(AppSettings settings) async {
     _settings = settings;
     notifyListeners();
     await _settingsRepository.writeSettings(settings);
     await _reminders.applyDailySummary(settings);
-    if (!settings.taskReminders) {
-      await _reminders.cancelAllTaskReminders();
-    } else {
-      for (final task in todayTasks) {
+
+    // Every task that is still open gets a reminder, not only today's: a task
+    // planned for next week must survive the user flipping the switch off and
+    // on again.
+    if (settings.taskReminders) {
+      for (final task in _tasks.where((task) => !task.completed)) {
         await _reminders.scheduleTaskReminder(task, enabled: true);
       }
+    } else {
+      await _reminders.cancelAllTaskReminders();
     }
   }
 

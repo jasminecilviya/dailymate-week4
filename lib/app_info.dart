@@ -2,7 +2,7 @@
 abstract final class AppInfo {
   static const name = 'DailyMate';
   static const tagline = 'A little structure. A better day.';
-  static const version = '1.0.0';
+  static const version = '1.1.0';
   static const developer = 'Jasmine Cilviya';
   static const contactEmail = 'jasminecilviya@gmail.com';
   static const repositoryUrl = 'https://github.com/jasminecilviya/dailymate';

@@ -27,13 +27,20 @@ class NativeReminderService implements ReminderService {
         AndroidFlutterLocalNotificationsPlugin
       >();
 
+  void Function(String taskId)? _onTaskTapped;
+
   @override
-  Future<void> initialise() async {
+  Future<void> initialise({void Function(String taskId)? onTaskTapped}) async {
     tz_data.initializeTimeZones();
+    _onTaskTapped = onTaskTapped;
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
       ),
+      onDidReceiveNotificationResponse: (response) {
+        final taskId = response.payload;
+        if (taskId != null && taskId.isNotEmpty) _onTaskTapped?.call(taskId);
+      },
     );
     await _android?.createNotificationChannel(
       const AndroidNotificationChannel(

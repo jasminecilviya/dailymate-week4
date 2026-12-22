@@ -160,7 +160,9 @@ class CompletionCheckbox extends StatelessWidget {
                 color: completed ? palette.success : Colors.transparent,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: completed ? palette.success : palette.border,
+                  color: completed
+                      ? palette.success
+                      : palette.muted.withValues(alpha: 0.55),
                   width: 2,
                 ),
               ),

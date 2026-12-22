@@ -38,7 +38,7 @@ class HomeScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 168),
         children: [
           Text(
             '${Dates.greeting(now)}, ${state.settings.userName}',

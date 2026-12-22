@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_info.dart';
+import '../app_navigator.dart';
 import '../state/app_scope.dart';
 import '../theme/app_theme.dart';
 import 'about_screen.dart';
@@ -27,6 +28,7 @@ class _RootShellState extends State<RootShell> {
 
   void _selectTab(int index) {
     if (index == _index) return;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
     setState(() => _index = index);
   }
 
@@ -122,6 +124,7 @@ class DailyMateApp extends StatelessWidget {
     final settings = AppScope.of(context).settings;
     return MaterialApp(
       title: AppInfo.name,
+      navigatorKey: appNavigatorKey,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),

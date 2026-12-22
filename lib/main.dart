@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_navigator.dart';
 import 'data/settings_repository.dart';
 import 'data/task_repository.dart';
 import 'screens/app_shell.dart';
@@ -16,7 +17,9 @@ Future<void> main() async {
   );
   await state.load();
 
-  await reminderService.initialise();
+  await reminderService.initialise(
+    onTaskTapped: (taskId) => openTaskFromReminder(state, taskId),
+  );
   await reminderService.applyDailySummary(state.settings);
 
   runApp(DailyMateRoot(state: state));

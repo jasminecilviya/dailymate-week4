@@ -256,7 +256,7 @@ abstract final class AppTheme {
 
   static TextTheme _textTheme(AppPalette palette) {
     final ink = palette.ink;
-    return TextTheme(
+    final base = TextTheme(
       displaySmall: TextStyle(
         fontSize: 32,
         height: 1.15,
@@ -334,5 +334,9 @@ abstract final class AppTheme {
         color: palette.muted,
       ),
     );
+
+    // Naming the family on every style keeps the app font even inside widgets
+    // that install their own DefaultTextStyle, like the floating action button.
+    return base.apply(fontFamily: 'Inter');
   }
 }

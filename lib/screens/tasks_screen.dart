@@ -5,6 +5,7 @@ import '../models/task_filter.dart';
 import '../state/app_scope.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_snack_bar.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/filter_pills.dart';
 import '../widgets/task_tile.dart';
@@ -28,16 +29,13 @@ class _TasksScreenState extends State<TasksScreen> {
   };
 
   Future<void> _delete(AppState state, Task task, BuildContext context) async {
-    final messenger = ScaffoldMessenger.of(context);
     final index = await state.deleteTask(task);
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text('"${task.title}" deleted'),
-        action: SnackBarAction(
-          label: 'Undo',
-          onPressed: () => state.restoreTask(task, at: index),
-        ),
-      ),
+    if (!context.mounted) return;
+    showAppSnackBar(
+      context,
+      '"${task.title}" deleted',
+      actionLabel: 'Undo',
+      onAction: () => state.restoreTask(task, at: index),
     );
   }
 

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/task.dart';
+import '../widgets/app_snack_bar.dart';
 import '../models/task_category.dart';
 import '../state/app_scope.dart';
 import '../theme/app_theme.dart';
@@ -75,7 +76,6 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final state = AppScope.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     final dueAt = DateTime(
       _dueDate.year,
@@ -105,9 +105,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     await state.saveTask(task);
     if (!mounted) return;
     navigator.pop();
-    messenger.showSnackBar(
-      SnackBar(content: Text(_isEditing ? 'Task updated' : 'Task saved')),
-    );
+    showAppSnackBar(context, _isEditing ? 'Task updated' : 'Task saved');
   }
 
   @override
