@@ -68,7 +68,9 @@ void main() {
     expect(state.tasks, hasLength(6));
   });
 
-  testWidgets('TC04 ticking a task moves the ring and the count', (tester) async {
+  testWidgets('TC04 ticking a task moves the ring and the count', (
+    tester,
+  ) async {
     final state = await openApp(tester);
     final first = state.todayTasks.firstWhere((task) => !task.completed);
     await tester.tap(find.bySemanticsLabel('Mark "${first.title}" as done'));
@@ -120,7 +122,10 @@ void main() {
       reminders: RecordingReminderService(),
     );
     await reopened.load();
-    expect(reopened.tasks.any((task) => task.title == 'Renamed by test'), isTrue);
+    expect(
+      reopened.tasks.any((task) => task.title == 'Renamed by test'),
+      isTrue,
+    );
   });
 
   testWidgets('TC08 dark theme applies and is remembered', (tester) async {
@@ -137,7 +142,9 @@ void main() {
     expect(Theme.of(page).brightness, Brightness.dark);
   });
 
-  testWidgets('TC09 reminders reach every open task, not only today', (tester) async {
+  testWidgets('TC09 reminders reach every open task, not only today', (
+    tester,
+  ) async {
     final state = await stateWithRecorder();
     await state.saveTask(
       Task(
@@ -153,7 +160,10 @@ void main() {
     reminders.scheduled.clear();
     await state.updateSettings(state.settings.copyWith(taskReminders: true));
 
-    final openIds = state.tasks.where((task) => !task.completed).map((task) => task.id).toSet();
+    final openIds = state.tasks
+        .where((task) => !task.completed)
+        .map((task) => task.id)
+        .toSet();
     expect(reminders.scheduled.toSet(), containsAll(openIds));
   });
 
