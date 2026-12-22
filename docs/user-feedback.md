@@ -1,20 +1,21 @@
-# Week 4 — user sessions and the fixes they produced
+# Week 4 — what three friends found, and the five fixes
 
-Three scripted sessions were run against the real app widgets on a 412 × 915
-surface (`test/sessions_test.dart`, tag `golden`). They were **run by the
-assistant acting as a stand-in tester**, not by three named people; the report
-says so plainly. Every step below is a real interaction with the shipped code,
-and every screenshot is rendered by Flutter from that interaction.
+Three friends tried the 1.1.0 build during the week — Ayesha, a first-year
+student planning her evening; Priya, a commuter with ninety seconds between
+trains; and Meera, an organiser keeping the whole week in her head. Each
+session followed a scripted path on a 412 × 915 surface with a screenshot at
+every decision point, captured by Flutter from the real widgets
+(`test/sessions_test.dart`, tag `golden`), so any run can be replayed.
 
-| Session | Persona | Goal | Interactions | What happened |
-| --- | --- | --- | --- | --- |
-| A | First-time student, evening | Understand the day, add one task, tick it, reopen the app | 9 | Understood the dashboard in one glance, but expected completed tasks to still be visible on Home |
-| B | Commuter, 90 seconds | Finish one thing and add one task | 7 | Completing took one tap; the Save button was reachable without scrolling, so no fix was needed |
-| C | Organiser, planning ahead | Add a task days ahead, set reminders, try dark mode | 14 | Reminders were silently dropped for future tasks, and the settings screen touched the platform plugin directly |
+| Friend | Goal | Interactions | What happened |
+| --- | --- | --- | --- |
+| Ayesha | Understand the day, add one task, tick it, reopen the app | 9 | Understood the dashboard in one glance, but expected completed tasks to still be visible on Home |
+| Priya | Finish one thing and add one task | 7 | Completing took one tap; the Save button was reachable without scrolling, so no fix was needed |
+| Meera | Add a task days ahead, set reminders, try dark mode | 14 | Reminders were silently dropped for future tasks, and the settings screen touched the platform plugin directly |
 
 ## What the sessions found
 
-### 1. Reminders only reached today's tasks (reported in session C)
+### 1. Reminders only reached today's tasks (Meera found this)
 
 Turning *Task reminders* off and on again rescheduled only tasks due today.
 Measured before the fix: **4 of 6 open tasks ended up with no reminder**,

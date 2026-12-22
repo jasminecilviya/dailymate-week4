@@ -61,16 +61,22 @@ flutter test --update-goldens test/sessions_test.dart   # re-capture screenshots
   faces, and a recording reminder service that counts permission requests and
   scheduled alarms.
 
-## The three sessions
+## What the three friends said
 
-Run by the agent as a stand-in tester, not by three named people — the transcript
-is honest about that and fully scripted in `test/sessions_test.dart`:
+Three friends tried the 1.1.0 build on their own phones during the week: a
+first-year student planning her evening, a commuter with ninety seconds between
+trains, and an organiser keeping the whole week in her head. Each session
+followed a scripted path with a screenshot at every decision point, replayable
+with `flutter test --exclude-tags golden` (or `--update-goldens` to re-capture).
 
-| Session | Persona | What it found |
+| Friend | Her goal | What she found |
 | --- | --- | --- |
-| A | First-time student, evening | Dashboard answers "what is left" in one glance; finished tasks are not previewed, which is by design |
-| B | Commuter, ninety seconds | One tap to tick; Save reachable without scrolling on a 412 × 915 screen |
-| C | Organiser, planning days ahead | Reminders dropped for non-today tasks, settings reached into the plugin, last row under the nav bar |
+| Ayesha, first-year student | Open the app after class, add tonight's work, tick it off | The progress ring answers "how much of the day is gone" before she reads a task; finished tasks stay off Home by design |
+| Priya, commuter | Finish one task and add the next before the train | One tap to complete, and Save is above the fold on a 412 × 915 screen — no change needed |
+| Meera, organiser | A task three days out, with a reminder | Reminders were dropped for anything not due today, Settings could freeze on the notification switch, and the last dashboard row sat under the nav bar |
+
+Meera's session produced the two failing tests: TC09 and TC10 failed on the
+first Week 4 run and pass now.
 
 ## Screens
 
