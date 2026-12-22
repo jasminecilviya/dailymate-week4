@@ -90,7 +90,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build web --release --base-href /dailymate/
+      - run: flutter build web --release --base-href /dailymate-week4/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
