@@ -1,0 +1,11 @@
+case,scenario,steps,expected,actual,status
+TC01,First launch shows the sample day,"Open the app on a fresh install","Greeting, 2 of 6 completed, 33% ring, six tasks","2 of 6 completed, 33% ring, six tasks, greeting uses the stored name",PASS
+TC02,Add a task with only a title,"Home → Add task → type ""Call mum"" → Save task","Task saved, appears under Today's tasks, count becomes 2 of 7","Saved, listed under Today's tasks, count became 2 of 7",PASS
+TC03,Empty title is rejected,"Home → Add task → Save task with no title","Inline error, nothing written to storage","""Give your task a title"" shown, stored list unchanged at six tasks",PASS
+TC04,Tick a task from the dashboard,"Tap the completion circle on the first open task","Row struck through, 3 of 6 completed, 50%, message changes","3 of 6, 50%, ""More than halfway there."", row struck through",PASS
+TC05,Filter the list,"Tasks → Pending (4)","Only unfinished tasks listed, completed ones hidden","Completed rows hidden, pill counts unchanged",PASS
+TC06,Delete and undo,"Tasks → swipe a row left → Undo","Row removed, snack bar offers Undo, Undo restores it","Row removed, ""… deleted"" with Undo, Undo restored the same position",PASS
+TC07,Edit survives a restart,"Tap a task, rename it, Save changes, reopen the app","New title present after reopening","New title present after reopening the store",PASS
+TC08,Dark theme,"Settings → Theme → Dark","App repaints dark immediately and remembers it","Dark applied at once, choice stored, survives reopen",PASS
+TC09,Reminders cover every open task,"Save a task due in three days, turn reminders off, then on","A reminder is scheduled for every unfinished task","FAILED first run: 4 of 6 open tasks had no reminder, only today's were rescheduled. Fixed, then PASS with 6 of 6",FIXED
+TC10,Tap a reminder,"Tap the reminder notification for a task","The app opens that task","FAILED first run: notification payload was ignored, the dashboard opened. Fixed, then PASS",FIXED

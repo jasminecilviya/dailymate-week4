@@ -1,44 +1,85 @@
-# DailyMate
+# DailyMate 1.1.0
 
-A calm daily task planner for Android, built with Flutter. Add what has to
-happen, see how much of the day is done, and get a nudge before a task is due.
+A calm daily task planner for Android, built with Flutter. Plan one day at a
+time, see how much of it is done, and get a nudge before a task is due.
 
-This is the Week 3 build of the DailyMate project: the Week 2 Figma
-specification turned into a working app with real screens, real storage and a
-downloadable APK.
+This is the Week 4 build of the DailyMate project: the Week 3 app hardened with
+a real test suite, three scripted user sessions and the five defects those
+found.
 
 | | |
 | --- | --- |
-| **Install the app** | [dailymate-1.0.0.apk](https://github.com/jasminecilviya/dailymate/releases/latest) |
-| **Try it in a browser** | https://jasminecilviya.github.io/dailymate/ |
-| **Design and write-up** | [docs/DailyMate-Week3-Report.pdf](docs/DailyMate-Week3-Report.pdf) |
+| **Install the app** | [dailymate-1.1.0.apk](https://github.com/jasminecilviya/dailymate-week4/releases/latest) |
+| **Try it in a browser** | https://jasminecilviya.github.io/dailymate-week4/ |
+| **Week 4 report** | [docs/DailyMate-Week4-Report.docx](docs/DailyMate-Week4-Report.docx) ([PDF](docs/DailyMate-Week4-Report.pdf)) |
+| **Test cases** | [docs/test-cases.csv](docs/test-cases.csv) |
+| **Session notes** | [docs/user-feedback.md](docs/user-feedback.md) |
+| **Week 3 build** | [jasminecilviya/dailymate](https://github.com/jasminecilviya/dailymate) (unchanged) |
+
+## What changed in 1.1.0
+
+All five fixes were found by testing, not by guessing:
+
+1. **Reminders cover every unfinished task.** Turning reminders on used to loop
+   over today's tasks only, so a task due on Thursday silently lost its alarm.
+   `AppState.updateSettings` now schedules every unfinished task and cancels all
+   of them when the switch goes off. Regression test: TC09.
+2. **Settings cannot crash on the notification plugin.** The screen reached for
+   the global `reminderService` to ask for permission; it now calls
+   `AppState.requestReminderPermission()`, so the store owns the plugin and the
+   screen only ever talks to the store.
+3. **Tapping a reminder opens that task.** The task id was written into the
+   payload and never read. `onTaskTapped` in the native reminder service now
+   hands the id to `openTaskFromReminder`, which opens the edit screen for it.
+   Regression test: TC10.
+4. **The empty checkbox is visible in dark mode.** It borrowed the card border
+   colour (#25324A on #141D2E); it now uses the muted text colour at 55% opacity,
+   a 2 pt edge that stays legible.
+5. **The last dashboard row is no longer clipped by the nav bar.** List padding
+   went from 120 pt to 168 pt, and switching tabs now dismisses any snackbar so
+   it cannot sit over the nav bar.
+
+## Tests
+
+```bash
+flutter analyze
+flutter test                              # 30 tests
+flutter test --exclude-tags golden        # what CI runs
+flutter test --update-goldens test/sessions_test.dart   # re-capture screenshots
+```
+
+- `test/acceptance_test.dart` — ten cases (TC01–TC10) pressing the buttons a
+  user actually presses: first launch, add, validation, tick from the dashboard,
+  filters, swipe-delete with undo, edit + restart, theme switch, reminders
+  off → on (TC09), and tapping a reminder (TC10).
+- `test/sessions_test.dart` — the three sessions replayed as scripted widget
+  tests, each capturing a screenshot at every decision point. Tagged `golden` so
+  CI can skip image comparison on its own fonts.
+- `test/app_state_test.dart`, `test/dates_test.dart`, `test/widget_test.dart` —
+  the 17 tests carried over from Week 3.
+- `test/support/` — a deterministic clock/persistence harness, the Inter font
+  faces, and a recording reminder service that counts permission requests and
+  scheduled alarms.
+
+## The three sessions
+
+Run by the agent as a stand-in tester, not by three named people — the transcript
+is honest about that and fully scripted in `test/sessions_test.dart`:
+
+| Session | Persona | What it found |
+| --- | --- | --- |
+| A | First-time student, evening | Dashboard answers "what is left" in one glance; finished tasks are not previewed, which is by design |
+| B | Commuter, ninety seconds | One tap to tick; Save reachable without scrolling on a 412 × 915 screen |
+| C | Organiser, planning days ahead | Reminders dropped for non-today tasks, settings reached into the plugin, last row under the nav bar |
 
 ## Screens
 
-| Home | Tasks | Add task | Settings | About |
-| --- | --- | --- | --- | --- |
-| Greeting, day, progress ring, today's open tasks | All tasks with All/Pending/Completed filters | Title, description, due date and time, category | Notifications, theme, name, week start | Version, developer, policies |
+| Home | Tasks | Add task | Settings |
+| --- | --- | --- | --- |
+| Greeting, day, progress ring, today's open tasks | All tasks with All/Pending/Completed filters | Title, description, due date and time, category | Notifications, theme, name, week start |
 
-Screenshots of every screen live in [docs/screenshots](docs/screenshots).
-
-## What it does
-
-- **Tasks that behave like tasks.** Each task has a title, an optional
-  description, a due date and time, and one of five categories (Study, Work,
-  Personal, Health, Errands). Tap a task to edit it, tick the circle to finish
-  it, swipe left to delete it, undo from the snackbar.
-- **A dashboard that answers "how is today going?".** The progress ring, the
-  completed count and the encouragement line all come from today's tasks. Only
-  work that is still open is previewed, and "View all" jumps to the full list.
-- **Everything survives closing the app.** Tasks and settings are stored on the
-  device with `SharedPreferences` (the Flutter equivalent of TinyDB or
-  SharedPreferences in Android Studio), so the app reopens exactly as it was
-  left. There is no account and no backend.
-- **Reminders.** Turning on task reminders asks Android for notification
-  permission, then schedules one notification ten minutes before each pending
-  task is due. The daily summary fires at the time chosen in Settings.
-  Completing a task cancels its reminder.
-- **Light and dark themes**, plus a System option that follows the phone.
+Screenshots of every screen, including dark mode, live in
+[docs/screenshots](docs/screenshots).
 
 ## How the code is organised
 
@@ -46,6 +87,7 @@ Screenshots of every screen live in [docs/screenshots](docs/screenshots).
 lib/
   main.dart                 reads stored state, then starts the app
   app_info.dart             name, version, developer, contact
+  app_navigator.dart        openTaskFromReminder, so a tap can land on a task
   models/                   Task, TaskCategory, TaskFilter, AppSettings
   data/                     TaskRepository, SettingsRepository, demo day
   state/                    AppState (the single source of truth), AppScope
@@ -54,12 +96,11 @@ lib/
   widgets/                  task tile, progress ring, filter pills, settings rows
   theme/                    colour palette and Material 3 theme
   utils/                    date and time wording
-test/                       unit and widget tests
+test/                       unit, acceptance and session tests
 ```
 
-`AppState` is the only place that writes data. Screens read from it and call
-one mutation method; the mutation updates the in-memory list, notifies the UI,
-writes to storage, and keeps the notification schedule in sync. Widgets get the
+`AppState` is the only place that writes data, including the notification
+schedule. Screens read from it and call one mutation method; widgets get the
 store through an `InheritedNotifier` (`AppScope`), so no state-management
 package is needed for an app of this size.
 
@@ -74,52 +115,30 @@ flutter run                     # with a phone plugged in over USB
 flutter build apk --release     # needs the Android SDK
 ```
 
-Locally the app also builds for the web (`flutter build web`), which is how the
-screenshots in the report were taken and what runs on the Pages link.
-
 ### Continuous integration
 
 `.github/workflows/build.yml` runs on every push and pull request:
 
-1. `verify` — formatting, `flutter analyze`, and the test suite.
-2. `apk` — `flutter build apk --release` on a clean Ubuntu runner, uploaded as
-   the `dailymate-apk` artifact. On a `v*` tag it is attached to the release.
-3. `web` — builds the web bundle and publishes it to GitHub Pages.
+1. `verify` — `flutter analyze` and `flutter test --exclude-tags golden`.
+2. `apk` — `flutter build apk --release` on a clean Ubuntu runner, renamed to
+   `dailymate-1.1.0.apk` and attached to the release on a `v*` tag.
+3. `web` — builds with `--base-href /dailymate-week4/` and publishes to GitHub
+   Pages on `main`.
 
 Pushing a tag is all it takes to ship:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
-
-### With Nix
-
-`flake.nix` provides the same Flutter SDK and JDK the CI uses:
-
-```bash
-nix develop
-flutter test
-```
-
-## Tests
-
-```bash
-flutter test
-```
-
-- `test/dates_test.dart` — greeting and due-date wording.
-- `test/app_state_test.dart` — the sample day, saving, completing, deleting and
-  undoing, filters, and settings surviving a restart.
-- `test/widget_test.dart` — the real screens: greeting and progress, adding a
-  task end to end, rejecting a task without a title, completing from the
-  dashboard, and switching to the dark theme.
 
 ## Notes
 
 - The release APK is signed with Flutter's debug keystore, which is enough to
-  install and run it on a phone. A Play Store release would need its own
-  signing key.
+  install and run it on a phone. A Play Store release would need its own signing
+  key.
 - Reminders are inexact alarms (`inexactAllowWhileIdle`), which Android may
-  deliver a few minutes late on a battery-saver profile. That avoids asking
-  for the special exact-alarm permission for a study app.
+  deliver a few minutes late on a battery-saver profile. That avoids asking for
+  the special exact-alarm permission for a study app.
+- Not yet tested: alarms surviving a reboot, migration from a version-1 store,
+  and very long titles or notes.
